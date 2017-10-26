@@ -1,5 +1,5 @@
 # PluginBase
-An abstract class that extends JavaPlugin. It's the first class you always have to make for every plugins.
+An abstract class that extends JavaPlugin. It's the first class you always have to deal with for every plugins.
 
 ## Description
 I assume you already have the prior plugin development(at least printing Hello World! maybe). PluginBase is the abstract class that extends JavaPlugin. This means that letting your main class to extend the PluginBase will make it also a JavaPlugin.
