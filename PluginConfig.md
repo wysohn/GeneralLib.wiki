@@ -39,7 +39,7 @@ Bad examples:
     private int Time_Ticks = 20; //even though it doesn't make error, it will not be used as it's not public field.
                                  //so technically, it's not a bad example but be cautious about the field accessor.
 
-Second, PluginConfig replace _ to .(dot), so **you need to careful about the collision**. Depends on how you name the fields, there are some possibility of make collision.
+Second, PluginConfig replace _ to .(dot), so **you need to careful about the collision**. Depends on how you name the fields, there are some possibility of making collision.
 
 For example:
 
