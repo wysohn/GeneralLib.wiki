@@ -38,7 +38,7 @@ This is because when Bukkit API initialize your 'main' class, it looks for the d
 
 Arg0 - I will skip the MyPluginConfig() thingy for now as I want to focus on it later.
 
-Arg1 - The second argument is the main command that will be used to execute the commands. For example, I've put "mymaincommand" in the second argument; later create .jar and load it in your Bukkit/Spigot server, you will be able to execute any commands you made by /mymaincommand <subcommand name> <args...>. And if you didn't notice, there is a overloaded constructor that accepts array of String instead of single String, so if your plugin will have more than one main command, to something like this
+Arg1 - The second argument is the main command that will be used to execute the commands. For example, I've put "mymaincommand" in the second argument; later after creating .jar and loading it in your Bukkit/Spigot server, you will be able to execute any commands you made by /mymaincommand <subcommand name> <args...>. And if you didn't notice, there is a overloaded constructor that accepts array of String instead of single String, so if your plugin will have more than one main command, to something like this
 
     super(new MyPluginConfig(), new String[]{"mymaincommand", "mymaincommand2"}, "my.admin.permission");
 
