@@ -36,7 +36,7 @@ This is because when Bukkit API initialize your 'main' class, it looks for the d
 
 2. You are probably wondering what these arguments passed to the super() constructor.
 
-**Arg0** - (PluginConfig)[https://github.com/wysohn/GeneralLib/wiki/PluginConfig]
+**Arg0** - [PluginConfig](https://github.com/wysohn/GeneralLib/wiki/PluginConfig)
 
 **Arg1** - The second argument is the main command that will be used to execute the commands. For example, I've put "mymaincommand" in the second argument; later after creating .jar and loading it in your Bukkit/Spigot server, you will be able to execute any commands you made by /mymaincommand <subcommand name> <args...>. And if you didn't notice, there is a overloaded constructor that accepts array of String instead of single String, so if your plugin will have more than one main command, to something like this
 
