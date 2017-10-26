@@ -10,6 +10,8 @@ For example)
         
     }
 
+Hierarchy: **... -> JavaPlugin -> PluginBase -> MyPlugin**
+
 And as you already know, this is not done. **You have to specify where your 'main' class is** in the plugin.yml right? The same thing goes here.
 
 In plugin.yml
