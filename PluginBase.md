@@ -20,7 +20,7 @@ this is just an example, and you will have to use the package name and class nam
 
 Probably at this point, most IDE like Eclipse or IntelliJ will complain about unimplemented method. But before even we go there, we need one more thing to do.
 
-In order for the PluginBase to work properly, you need to initialize it with its constructor. To do so, you just call the super constructor inside your PluginBase constructor.
+In order for the PluginBase to work properly, you need to initialize it with its constructor. To do so, you just call the super constructor inside your plugin's main class constructor.
 
     public class MyPlugin extends PluginBase{
         public MyPlugin(){
@@ -32,7 +32,7 @@ It seems confusing, but it actually is not. I will go one by one.
 
 1. You have to notice that I used default(no argument) constructor, which is public MyPlugin(){blah blah...}.
 
-This is because when Bukkit API initialize your 'main' class, it looks for the default constructor. So to be found out by Bukkit API, you have to manually create your default constructor. And like I already said, you have to call constructor of PluginBase in order to initialize the PluginBase, so the above code is the most ideal for any cases.
+This is because when Bukkit API initialize your 'main' class, it looks for the default constructor. So to be found out by Bukkit API, a default constructor(no args) must be present in your plugin's main class. And like I already said, you have to call constructor of PluginBase in order to initialize the PluginBase, so the above code is the most ideal for any cases.
 
 2. You are probably wondering what these arguments passed to the super() constructor.
 
