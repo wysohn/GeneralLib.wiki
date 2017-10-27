@@ -63,8 +63,8 @@ PluginLanguage also supports replacing its own placing holders.
 
 There are five types of placeholders you can use: String, int, double, long, and boolean. To do so, there are little bit of setups.
 
-|-----|-----|-----|
 |type|language file|plugin|
+|:------|:------:|:------:|
 |String|${string}|lang.addString()|
 |int|${integer}|lang.addInteger()|
 |double|${double}|lang.addDouble()|
