@@ -57,7 +57,6 @@ And don't forget! just like how you made your plugin by extending JavaPlugin, yo
 
 3. You now implement the method
 
-
     public class MyPlugin extends PluginBase{
         public MyPlugin(){
             super(new MyPluginConfig(), "mymaincommand", "myadminpermission")
