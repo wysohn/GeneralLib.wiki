@@ -56,6 +56,7 @@ And don't forget! just like how you made your plugin by extending JavaPlugin, yo
 **Arg2** - The last argument is the admin permission that can override any permissions, but GeneralLib currently not using this. I might add some use of it later, but currently, it's just there because that's how constructor was made. Just put some reasonable permission name here and you are all good.
 
 3. You now implement the method
+
 There is only one method, preEnable(), to implement. This is where you initialize everything. It's very important to do it here as the method will be used by PluginBase to initialize everything in correct order.
 
     public class MyPlugin extends PluginBase{
