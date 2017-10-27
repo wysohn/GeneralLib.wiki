@@ -76,4 +76,19 @@ For the language file, the language file should contain those placeholders. For 
     Command:
         Kick:
             Description:
-                - '&aHello ${string}
+                - '&aHello ${string} ${integer} ${string} ${integer}'
+
+
+For your plugin, take a look at this example:
+
+    base.lang.addString("a string 1");
+    base.lang.addInteger(1);
+    base.lang.addInteger(2);
+    base.lang.addString("a string 2");
+    base.sendMessage(player, Some.MESSAGE);
+
+the above code will print:
+
+    &aHello a string 1 1 a string 2 2
+
+I randomly used addString() and addInteger() two show that as long as the types are different, the order doesn't really matter. So when you use addString(), it only matters whether you use addString() again or not. Same thing goes for addInteger() or other add methods.
