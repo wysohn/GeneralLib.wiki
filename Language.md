@@ -93,5 +93,5 @@ the above code will print:
 
 I randomly used addString() and addInteger() two show that as long as the types are different, the order doesn't really matter. So when you use addString(), it only matters whether you use addString() again or not. Same thing goes for addInteger() or other add methods.
 
-## DefaultLanguage
-There is a small enum that contains pretty basic stuffs like you don't have permission message. Feel free to benefit from using these pre-defined messages. And if you find some language that is commonly used yet not in the DefaultLanguage, just make a pull request.
+## DefaultLanguages
+There is a small enum, [DefaultLanguages](https://github.com/wysohn/GeneralLib/blob/master/src/main/java/org/generallib/pluginbase/language/DefaultLanguages.java) that contains pretty general messages like 'you don't have permission' message. Feel free to benefit from using these pre-defined messages. And if you find some language that is commonly used yet not in the DefaultLanguage, just make a pull request.
