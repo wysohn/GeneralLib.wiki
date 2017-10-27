@@ -56,3 +56,24 @@ Then, now you have registered your language, you now may use it to send messages
 One great thing about this method is that it will automatically search for the locale of the receiver and pick appropriate language file needed. English will be used if no such language file found, yet you can change the default language in config.yml as well. It's en.yml by default.
 
 But in some cases, you might need to parse the string yourself without sending the message to the player; you can use parse it through parseStrings() method or parseFirstString() method. Just like the name itself suggest, it simply parse the Language and return the parsed String. You may want to take a look at the [PluginLanguge](https://github.com/wysohn/GeneralLib/blob/master/src/main/java/org/generallib/pluginbase/PluginLanguage.java)
+
+## Using place holder
+
+PluginLanguage also supports replacing its own placing holders.
+
+There are five types of placeholders you can use: String, int, double, long, and boolean. To do so, there are little bit of setups.
+
+|-----|-----|-----|
+|type|language file|plugin|
+|String|${string}|lang.addString()|
+|int|${integer}|lang.addInteger()|
+|double|${double}|lang.addDouble()|
+|long|${long}|lang.addLong()|
+|boolean|${boolean}|lang.addBoolean()|
+
+For the language file, the language file should contain those placeholders. For example,
+
+    Command:
+        Kick:
+            Description:
+                - '&aHello ${string}
