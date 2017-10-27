@@ -3,7 +3,7 @@
   - [PluginConfig](https://github.com/wysohn/GeneralLib/wiki/PluginConfig)
 
 2. Core
+  - [Language]()
   - [SubCommand]()
   - [PluginManager]()
-  - [Language]()
   - [APISupport]()
