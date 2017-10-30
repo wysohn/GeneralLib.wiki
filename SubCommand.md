@@ -107,3 +107,8 @@ This is the method invoked when a command was executed by a player with OP. Usua
         return executeUser(op, args);
     }
 
+### ExecuteUser
+
+This is the method invoked when a command was executed by any player (well except one with OP). This is probably where you are gonna put most of the codes for.
+
+Just a friendly reminder that the 'args' array's length varies depends on the parameter you used in the constructor. If you put a number bigger or equal to 0, the length will be exact match. However, if you set argument parameter in constructor to be '-1,' you will need to check the length like I said above.
