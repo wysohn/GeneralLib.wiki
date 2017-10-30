@@ -80,15 +80,15 @@ And most of all, we've just made a command with all the detailed descriptions, b
         }
         
         @Override
-        public boolean excuteConsole(CommandSender sender, String[] args){
+        protected boolean excuteConsole(CommandSender sender, String[] args){
         }
 
         @Override
-        public boolean excuteOp(Player sender, String[] args){
+        protected boolean excuteOp(Player sender, String[] args){
         }
 
         @Override
-        public boolean executeUser(Player sender, String[] args){
+        protected boolean executeUser(Player sender, String[] args){
         }
     }
 
