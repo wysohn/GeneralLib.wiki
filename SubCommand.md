@@ -59,4 +59,51 @@ arg3 -- This is the usage show up below the description. This is an array, so yo
 
 arg4 -- This is number of arguments. The example set this value to 1, which means it will accept only one parameter for the SubCommand. For example, any command that has more or less than the argument /mmc kick somename, it will be refused and show description and usage instead. /mmc kick or /mmc kick test test for example.
 
-And if you want to have a command that accepts variable amount of parameters, simply set this to -1. Setting this to -1 means you will handle the arguments manually. In this case, you have to check the args.length yourself and return appropriate return value. If you return false, it indicates that 
+And if you want to have a command that accepts variable amount of parameters, simply set this to -1. Setting this to -1 means you will handle the arguments manually. In this case, you have to check the args.length yourself and return appropriate return value. If you return false, it indicates that the command doesn't fulfill the required arguments; therefore; let the plugin to print out description and usage instead.
+
+## Functionality
+
+And most of all, we've just made a command with all the detailed descriptions, but how are we gonna 'do somthing' when a player enter the command? To do so, you have three methods can be overriden as your need.
+
+
+    public class Kick extends SubCommand{
+        public Kick(PluginBase base, String permission){
+            super(base, permission,
+                MyPluginLanguage.Command_Kick_Description,
+                new MyPluginLanguage[]{
+                    MyPluginLanguage.Command_Kick_Usage1,
+                },
+                1,
+                "kick",
+                "k", "kc", "kk");
+                
+        }
+        
+        @Override
+        public boolean excuteConsole(CommandSender sender, String[] args){
+        }
+
+        @Override
+        public boolean excuteOp(Player sender, String[] args){
+        }
+
+        @Override
+        public boolean executeUser(Player sender, String[] args){
+        }
+    }
+
+Now we have three methods that can be implemented as your need. If you don't want to allow such command to be executed from the unwanted command source, you just take out the method you don't want to support. The parent class already implemented the method and will show the message 'Not allowed to execute from XX' to the command source.
+
+### ExecuteConsole
+
+This is the method invoked when a command was executed by console. So you can safely assume that you have no Player object to deal with in this case.
+
+### ExecuteOp
+
+This is the method invoked when a command was executed by a player with OP. Usually, I just call executeUser() method internally, so you don't have to write exact same thing in two different methods. So unless you have some special things to do with OPs, just forward it like this:
+
+    @Override
+    public boolean executeOp(Player op, String[] args){
+        return executeUser(op, args);
+    }
+
