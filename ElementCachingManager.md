@@ -91,3 +91,15 @@ The trick to save those data type is using TypeToken class of gson.
 4. getUpdateHandle() -- This is an optional method that you can provide null if you don't need it. The UpdateHandle is needed when the ElementCachingManager is updating the cache from the database, and you need to do something with the loaded data. For example, the transient field in the value will not be deserialized upon updating the cache; you might want to manually insert appropriate value into it. For example, we usually don't want to serialize/deserialize Player object, so we just make it transient. And in UpdateHandle, you insert this Player object using Bukkit.getPlayer(uuid). 
 
 5. getDeleteHandle() -- Optional method just other way around. Unlike UpdateHandle, DeleteHandle is used when you have to do something when cache will be deleted. The cache is deleted means that it was deleted from database completely, so you can safely assume that this data is already gone from database upon DeleteHandle was used.
+
+## Save/Load data
+
+In ElementCachingManager, you have several methods that can be used. However, there are two mostly used methods: the get() and save() method.
+
+get() -- the get() method accepts two inputs: the key you used to save the data, and boolean value.
+
+1. args0 -- The first argument is simply the key you used when you saved the data. In our example, this should be UUID.
+
+2. args1 -- The second argument let you synchronize database operation or not. For example, if you set this to be 'false,' the database operation will be queued and it's not blocking. But if you set it to 'true,' this method will block the thread until the previously scheduled operations to be end. This is useful when you have async thread that has to deal with the database (AsyncPlayerPreLoginEvent for example).
+
+save() -- simply, save method just save the value paired with given key. For example) save(someUuid, someUser); 
