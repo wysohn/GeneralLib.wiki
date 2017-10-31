@@ -1,5 +1,7 @@
 # ElementCachingManager
 
+PluginManager -> ElementCachingManager
+
 The abstract class that helps you to easily store data in permanent data storage and vice versa. It caches the data to boost up the performance and support automatic data serialization.
 
 ElementCachingManager is a child class of PluginManager, so you can use it just like other PluginManagers.
