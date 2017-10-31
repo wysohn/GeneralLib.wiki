@@ -6,7 +6,7 @@ The abstract class that helps you to easily store data in permanent data storage
 
 ElementCachingManager is a child class of PluginManager, so you can use it just like other PluginManagers.
 
-This class keep data in memory, so if you want to build a very sophisticated memory efficient database, this manager might not be a great option for you. Also, it saves data only when the update is required and continuously update caches from the database. This can be useful when you have shared database such as MySql, and want them to have up-to-date information.
+This class keep data in memory, so if you want to build a very sophisticated memory efficient database, this manager might not be a great option for you. Also, it saves data only when the update is required and continuously update caches from the database. This can be useful when you have shared database such as MySql, and want each managers to have up-to-date information.
 
 ## Creating Data Class
 
