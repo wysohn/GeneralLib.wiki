@@ -97,7 +97,7 @@ Now lets look at what's going on.
 
 The PluginBase class has a method called registerManager(), and it accepts any PluginManager objects. Because of that, we can create a new MyPluginManager object and register it right into the PluginBase. This is why I told you to leave those two T and priority arguments in the constructor; now you can change the load order freely depends on the context. 
 
-Some managers might need to be loaded prior to other managers. For example, you have a manager called UserManager that handles all the operations about the users, and a TeamManager that handles teaming between users. In this case, lets imagine TeamManager is going to validate the team status on enable by getting information from UserManager, UserManager, at this point, should be completely initialized and ready to get any inputs. This is why priority can be useful.
+Some managers might need to be loaded prior to other managers. For example, you have a manager called UserManager that handles all the operations about the users, and a TeamManager that handles teaming between users. In this case, lets imagine TeamManager is going to validate the team status on enable by getting information from UserManager. UserManager, at this point, should be completely initialized and ready to be used. This is why priority can be useful.
 
 ## Now Use Your Manager
 
