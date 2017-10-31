@@ -53,7 +53,7 @@ args1 -- the support class you just made.
 
 ## How to use it
 
-Just like PluginManager, the PluginBase has a filed called APISupport. All you need to do is call this method and get your API, just like you did with PluginBase through getManager() method.
+Just like PluginManager, the PluginBase has a field called APISupport. All you need to do is call this method and get your API, just like you did with PluginBase through getManager() method.
 
     VaultSupport vsupport = base.APISupport.getAPI("Vault");   
 
