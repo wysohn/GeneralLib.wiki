@@ -4,6 +4,8 @@ The abstract class that helps you to easily store data in permanent data storage
 
 ElementCachingManager is a child class of PluginManager, so you can use it just like other PluginManagers.
 
+This class keep data in memory, so if you want to build a very sophisticated memory efficient database, this manager might not be a great option for you. Also, it saves data only when the update is required and continuously update caches from the database. This can be useful when you have shared database such as MySql, and want them to have up-to-date information.
+
 ## Creating Data Class
 
 Before even working with the ElementCachingManager, you need to define a data class that will be responsible only to store the data. 
@@ -13,6 +15,8 @@ Before even working with the ElementCachingManager, you need to define a data cl
 
         private int level = 0;
         private int kills = 0;
+
+        private transient Player player;
 
         public User(String name){
             this.name = name;
@@ -27,6 +31,8 @@ Before even working with the ElementCachingManager, you need to define a data cl
 This is the typical data class that will store some information about the player. Notice that the User class implements ElementCachingManager.NamedElement. This is required to use ElementCachingManager.
 
 By implementing NamedElement interface, you are going to implement getName() method, and I will explain what this will do later in this WIKI.
+
+Also notice that the 'player' field is declared as 'transient,' and this is required if you want that field to be ignored when saving/loading the data.
 
 ## Creating Manager Class
 
@@ -80,3 +86,6 @@ The trick to save those data type is using TypeToken class of gson.
 
 3. createKeyFromString() -- When ElementCachingManager saving the data, the key, UUID in our case, need to be translated into String. To do so, ElementCachingManager simply uses the toString() method. Fortunately, the UUID class already implement toString() method! However, when we are loading the data from the database, we need to convert the String back to UUID. But because the value type is generic, the ElementCachingManager has no idea how to convert it back. So this method, createKeyFromString, will convert that String into the value instance. And amazingly, the UUID class has static method fromString() that does exactly what we want to do. 
 
+4. getUpdateHandle() -- This is an optional method that you can provide null if you don't need it. The UpdateHandle is needed when the ElementCachingManager is updating the cache from the database, and you need to do something with the loaded data. For example, the transient field in the value will not be deserialized upon updating the cache; you might want to manually insert appropriate value into it. For example, we usually don't want to serialize/deserialize Player object, so we just make it transient. And in UpdateHandle, you insert this Player object using Bukkit.getPlayer(uuid). 
+
+5. getDeleteHandle() -- Optional method just other way around. Unlike UpdateHandle, DeleteHandle is used when you have to do something when cache will be deleted. The cache is deleted means that it was deleted from database completely, so you can safely assume that this data is already gone from database upon DeleteHandle was used.
