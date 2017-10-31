@@ -57,7 +57,7 @@ Just like PluginManager, the PluginBase has a field called APISupport. All you n
 
     VaultSupport vsupport = base.APISupport.getAPI("Vault");   
 
-However, if the plugin with given name is not loaded, it will return null instead. If you prefer boolean instead of just null, use isHook() method instead.
+However, if the plugin with given name is not loaded, it will return null instead. If you prefer boolean instead of null checking, use isHook() method.
 
     if(base.APISupport.isHook("Vault"))
         ...
