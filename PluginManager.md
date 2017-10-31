@@ -1,6 +1,8 @@
 # PluginManager
 
-This is an abstract class that is responsible for single functionality. Even though you can do whatever you want with this class, it has made to fulfill the SOLID principal's Single Responsibility Principal. To simply put, we create a class that is responsible for just one work. You may find more information about SOLID principal by googling.
+This is an abstract class that is responsible for single functionality. Even though you can do whatever you want with this class, it has made to fulfill the SOLID principal's Single Responsibility Principal. To simply put, we create a class that is responsible for just one work. For example, you might can create a manager called UserManager that is responsible for only the operations related to Users. Maybe like saving player stats, loading them, etc. 
+
+You may find more information about SOLID principal by googling.
 
 ## Creating New Class
 
@@ -96,3 +98,13 @@ Now lets look at what's going on.
 The PluginBase class has a method called registerManager(), and it accepts any PluginManager objects. Because of that, we can create a new MyPluginManager object and register it right into the PluginBase. This is why I told you to leave those two T and priority arguments in the constructor; now you can change the load order freely depends on the context. 
 
 Some managers might need to be loaded prior to other managers. For example, you have a manager called UserManager that handles all the operations about the users, and a TeamManager that handles teaming between users. In this case, lets imagine TeamManager is going to validate the team status on enable by getting information from UserManager, UserManager, at this point, should be completely initialized and ready to get any inputs. This is why priority can be useful.
+
+## Now Use Your Manager
+
+To use the manager, simply use the getManager() method of the PluginBase. As you already know, most PluginBase related classes internally have a field called 'base,' and this is where the PluginBase(the MyPlugin) instance is saved. All you need to do is call that method from the 'base' field. 
+
+    MyPluginManager mpmanager = base.getManager(MyPluginManager.class);
+
+Notice that the method uses the input to determine what class to cast the saved instance. So keep your codes like that if you don't know what it means.
+
+And of course, MyPluginManager is simply the PluginManager you just made, so now you have full access to it from almost everywhere in the plugin.
