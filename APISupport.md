@@ -22,7 +22,7 @@ This is the empty APISupport, and you can add some more to this class.
 
 ## Why Do We Use It Though?
 
-Before start, I think you might wonder why are we even using this class when you can simply support other plugins using PluginManager or etc. The answer is that the plugin you support might not exist when your plugin loads. In that case, if you have any class that is loaded and import the unloaded class, it will spit out the NoClassDefFoundError. This is something different than ClassNotFoundException; NoClassDefFoundError occurs when the class will be loaded, not when Class.forName() is invoked. Because of that reason, the usual try catch approach for usual exception doesn't work. 
+Before start, I think you might wonder why are we even using this class when you can simply support other plugins using Bukkit's PluginManager or etc. The answer is that the plugin you support might not exist when your plugin loads. In that case, if you have any class that is loaded and import the unloaded class, it will spit out the NoClassDefFoundError. This is something different than ClassNotFoundException; NoClassDefFoundError occurs when the class will be loaded, not when Class.forName() is invoked. Because of that reason, the usual try catch approach for usual exception doesn't work. 
 
 The only solution is this: you first consult Bukkit's PluginManager and see if the plugin is loaded -> then if plugin is loaded, create new instance. But if not loaded, don't create the new instance.
 
