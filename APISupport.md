@@ -49,7 +49,7 @@ Like PluginManager, you first have to register your newly created class. To do s
 
 args0 -- obviously the name of the plugin to support. This should match exactly with the name of the plugin to support.
 
-args2 -- the support class you just made.
+args1 -- the support class you just made.
 
 ## How to use it
 
