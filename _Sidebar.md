@@ -1,4 +1,4 @@
-1. Bascis
+1. Basics
   - [PluginBase](https://github.com/wysohn/GeneralLib/wiki/PluginBase)
   - [PluginConfig](https://github.com/wysohn/GeneralLib/wiki/PluginConfig)
 
