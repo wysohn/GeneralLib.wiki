@@ -21,7 +21,7 @@ An Example:
         public int My_Config_Value = 1;
     }
 
-The benefit of this is that unlike just using get() or set() method of the FileConfiguration, you now have the java field; therefore, you can benefit the auto-finishing functions of most Java IDEs like Eclipse or IntelliJ as those IDEs will show you the list of available public fields. That's way more convenience than go to config.yml, read name, use get() method, etc.
+The benefit of this is that unlike just using get() or set() method of the FileConfiguration, you now have the java field; therefore, you can benefit from the auto-finishing functions of most Java IDEs like Eclipse or IntelliJ as those IDEs will show you the list of available public fields. That's way more convenience than go to config.yml, read name, use get() method, etc.
 
 _**Though, there are two things to keep in mind.**_
 
