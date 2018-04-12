@@ -32,11 +32,11 @@ In order **for the PluginBase to work properly, you need to initialize it with i
 
 It seems confusing, but it actually is not. I will go one by one.
 
-1. You have to notice that I used default(no argument) constructor, which is public MyPlugin(){blah blah...}.
+_**1. You have to notice that I used default(no argument) constructor, which is public MyPlugin(){blah blah...}.**_
 
 This is because when Bukkit API initialize your 'main' class, it looks for the default constructor. So to be found out by Bukkit API, a default constructor(no args) must be present in your plugin's main class. And like I already said, you have to call constructor of PluginBase in order to initialize the PluginBase, so the above code is the most ideal for any cases.
 
-2. You are probably wondering what these arguments passed to the super() constructor.
+_**2. You are probably wondering what these arguments passed to the super() constructor.**_
 
 **Arg0** - [PluginConfig](https://github.com/wysohn/GeneralLib/wiki/PluginConfig)
 
@@ -55,7 +55,7 @@ And don't forget! just like how you made your plugin by extending JavaPlugin, yo
 
 **Arg2** - The last argument is the admin permission that can override any permissions, and this will allow user with this permission to bypass permission required for each commands. But if you have functionality which require admin permission(like admin tools for example), you will have to check it by yourself.
 
-3. You now implement the method
+_**3. You now implement the method**_
 
 There is only one method, preEnable(), to implement. This is where you initialize everything. It's very important to do it here as the method will be used by PluginBase to initialize everything in correct order.
 
