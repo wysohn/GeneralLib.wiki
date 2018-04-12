@@ -53,7 +53,7 @@ And don't forget! just like how you made your plugin by extending JavaPlugin, yo
         mymaincommand2:
             aliases: ["mmc2"]
 
-**Arg2** - The last argument is the admin permission that can override any permissions, but GeneralLib currently not using this. I might add some use of it later, but currently, it's just there because that's how constructor was made. Just put some reasonable permission name here and you are all good.
+**Arg2** - The last argument is the admin permission that can override any permissions, and this will allow user with this permission to bypass permission required for each commands. But if you have functionality which require admin permission(like admin tools for example), you will have to check it by yourself.
 
 3. You now implement the method
 
