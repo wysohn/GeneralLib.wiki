@@ -46,7 +46,7 @@ args1 -- And the priority is just integer, yet the range of number should be acc
 
 ### Listener interface
 
-It's good idea to implement Listener interface and receive events from it. To do so, simply implement Listener and use EventHandler annotation like you usually do with the plugin development. The events will be automatically registered to Bukkit's PluginManager, so you do not have to worry about that.
+It's good idea to implement Listener interface and receive events from it. To do so, simply implement Listener and use EventHandler annotation like you usually do with the plugin development. **The events will be automatically registered to Bukkit's PluginManager, so you do not have to worry about that.**
 
 
     public class MyPluginManager extends PluginManager<MyPlugin> implements Listener{
