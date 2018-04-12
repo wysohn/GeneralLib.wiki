@@ -25,7 +25,7 @@ The benefit of this is that unlike just using get() or set() method of the FileC
 
 _**Though, there are two things to keep in mind.**_
 
-First, PluginConfig class will replace _ to .(dot) upon saving it into config.yml and vice versa. So whenever you create a public field in your child class, **do not leave dangling _ signs.** 
+**_First_**, PluginConfig class will replace _ to .(dot) upon saving it into config.yml and vice versa. So whenever you create a public field in your child class, **do not leave dangling _ signs.** 
 
 Good example:
 
@@ -39,7 +39,7 @@ Bad examples:
     private int Time_Ticks = 20; //even though it doesn't make error, it will not be used as it's not public field.
                                  //so technically, it's not a bad example but be cautious about the field accessor.
 
-Second, PluginConfig replace _ to .(dot), so **you need to careful about the collision**. Depends on how you name the fields, there are some possibility of making collision.
+_**Second**_, PluginConfig replace _ to .(dot), so **you need to careful about the collision**. Depends on how you name the fields, there are some possibility of making collision.
 
 For example:
 
